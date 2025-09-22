@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -16,12 +17,15 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        check = ScrollView(this)
         ll = LinearLayout(this)
         ll.orientation = LinearLayout.VERTICAL
-        setContentView(ll)
+        setContentView(check)
+        check.addView(ll)
         createbutton()
     }
     lateinit var ll: LinearLayout
+    lateinit var check : ScrollView
     fun createbutton(){
         var newButton = Button(this)
         newButton.text = "Кнопка $buttoncounter"
